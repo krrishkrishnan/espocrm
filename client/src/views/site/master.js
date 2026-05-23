@@ -33,6 +33,7 @@ import $ from 'jquery';
 import CollapsedModalBarView from 'views/collapsed-modal-bar';
 import {inject} from 'di';
 import ShortcutManager from 'helpers/site/shortcut-manager';
+import {mountGuideEngineStepsWidget} from '../../guide-engine/steps-widget';
 
 class MasterSiteView extends View {
 
@@ -68,6 +69,7 @@ class MasterSiteView extends View {
      * @type {CollapsedModalBarView}
      */
     collapsedModalBarView
+    guideEngineWidget
 
 
     /**
@@ -106,6 +108,11 @@ class MasterSiteView extends View {
 
     onRemove() {
         $(window).off('resize.' + this.cid);
+
+        if (this.guideEngineWidget?.destroy) {
+            this.guideEngineWidget.destroy();
+            this.guideEngineWidget = null;
+        }
     }
 
     afterRender() {
@@ -147,6 +154,10 @@ class MasterSiteView extends View {
         this.$content = this.$el.find('> #content');
 
         this.adjustContent();
+
+        if (!this.guideEngineWidget) {
+            this.guideEngineWidget = mountGuideEngineStepsWidget();
+        }
 
         const extensions = this.getHelper().getAppParam('extensions') || [];
 

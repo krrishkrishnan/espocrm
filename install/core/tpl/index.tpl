@@ -8,11 +8,9 @@
 
         <script type="application/json" data-name="loader-params">{$loaderParams}</script>
 
-        {if $isBuilt}
         {foreach from=$libFileList item=file}
         <script type="text/javascript" src="../{$file}"></script>
         {/foreach}
-        {/if}
 
         <script type="text/javascript" src="js/install.js"></script>
         <link href="../{$stylesheet}" rel="stylesheet">
